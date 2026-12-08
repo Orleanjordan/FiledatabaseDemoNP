@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "778386019664",
+    "firebase_url": "https://fir-demonp1-default-rtdb.firebaseio.com",
+    "project_id": "fir-demonp1",
+    "storage_bucket": "fir-demonp1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:778386019664:android:a1b4150ac681c26ab0c855",
+        "android_client_info": {
+          "package_name": "com.example.firebasedemony"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgMFn3FCvTplcZIV9cdoN2-lXME8DCVKc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
