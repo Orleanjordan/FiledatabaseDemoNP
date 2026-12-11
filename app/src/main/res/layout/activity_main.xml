@@ -6,6 +6,12 @@
     android:orientation="vertical"
     android:gravity="center">
 
+    <EditText
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="text your name"
+        android:id="@+id/nameET"/>
+
 <LinearLayout
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
@@ -36,11 +42,12 @@
 
 
 </LinearLayout>
+
     <TextView
+        android:id="@+id/messageTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Hello"
-        android:id="@+id/messageTV"
-        android:textSize="30dp"/>
+        android:textSize="30dp" />
 
 </LinearLayout>
