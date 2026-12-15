@@ -1,7 +1,6 @@
 package com.example.firebasedemony;
 
 import static android.content.ContentValues.TAG;
-
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -10,6 +9,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.database.DataSnapshot;
@@ -19,7 +19,6 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 public class MainActivity extends AppCompatActivity {
-
     TextView messageTV;
     Button sendBTN, retrieveBTN;
     EditText nameET;
@@ -36,52 +35,40 @@ public class MainActivity extends AppCompatActivity {
         retrieveBTN = findViewById(R.id.retrieveBTN);
         nameET = findViewById(R.id.nameET);
 
-
         database = FirebaseDatabase.getInstance();
         myRef = database.getReference("message");
-
 
         sendBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String userInput = nameET.getText().toString().trim();
-
-                if (userInput.isEmpty()) {
-                    nameET.setError("This field cannot be empty");
-                    Toast.makeText(MainActivity.this, "This field cannot be empty", Toast.LENGTH_SHORT).show();
-                } else {
-
-                    myRef.setValue(userInput)
-                            .addOnSuccessListener(aVoid -> {
-                                Toast.makeText(MainActivity.this, "Sent to Firebase!", Toast.LENGTH_SHORT).show();
-                                nameET.setText("");
-                            })
-                            .addOnFailureListener(e -> {
-                                Toast.makeText(MainActivity.this, "Failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                            });
-                }
+                myRef.setValue(userInput);
             }
         });
 
-        // Read from the database
         retrieveBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                myRef.addValueEventListener(new ValueEventListener() {
+                // Use addListenerForSingleValueEvent for a one-time read on button click
+                myRef.addListenerForSingleValueEvent(new ValueEventListener() {
                     @Override
-                    public void onDataChange(DataSnapshot dataSnapshot) {
+                    public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                        // This method is called once with the initial value and again
+                        // whenever data at this location is updated.
                         String value = dataSnapshot.getValue(String.class);
-                        Log.d(TAG, "Value is: " + value);
-
 
                         if (value != null) {
                             messageTV.setText(value);
                         }
+
+                        Log.d(TAG, "Value is: " + value);
                     }
 
                     @Override
-                    public void onCancelled(DatabaseError error) {
+                    public void onCancelled(@NonNull DatabaseError error) {
                         Log.w(TAG, "Failed to read value.", error.toException());
+                        // Failed to read value
+                        Toast.makeText(MainActivity.this, "Failed to load data", Toast.LENGTH_SHORT).show();
                     }
                 });
             }
